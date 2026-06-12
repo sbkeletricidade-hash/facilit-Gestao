@@ -1,0 +1,6 @@
+{
+  "name": "Gestao Facil",
+  "description": "Aplicativo profissional de gestao para prestadores de servicos tecnicos, orcamentos, ordens de servico, recibos, financas e controle de estoque.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

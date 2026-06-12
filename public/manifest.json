@@ -1,0 +1,30 @@
+{
+  "short_name": "Gestão Facilit",
+  "name": "Gestão Facilit - Sistema de Gestão Técnica",
+  "description": "Aplicativo profissional de gestão para prestadores de serviços técnicos.",
+  "icons": [
+    {
+      "src": "/app_icon.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/app_icon.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/app_icon.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "display": "standalone",
+  "orientation": "portrait"
+}

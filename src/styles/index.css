@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;750;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom design palette declarations for deep consistency */
+:root {
+  --brand-blue: #0057FF;
+  --brand-orange: #FF6B00;
+  --brand-red: #E53935;
+  --brand-light: #F5F5F5;
+}
+
+/* Helper mapping classes for rapid layout styling */
+.bg-brand-blue {
+  background-color: var(--brand-blue);
+}
+.text-brand-blue {
+  color: var(--brand-blue);
+}
+.border-brand-blue {
+  border-color: var(--brand-blue);
+}
+
+.bg-brand-orange {
+  background-color: var(--brand-orange);
+}
+.text-brand-orange {
+  color: var(--brand-orange);
+}
+.border-brand-orange {
+  border-color: var(--brand-orange);
+}
+
+.bg-brand-red {
+  background-color: var(--brand-red);
+}
+.text-brand-red {
+  color: var(--brand-red);
+}
+.border-brand-red {
+  border-color: var(--brand-red);
+}
+
+.bg-brand-light {
+  background-color: var(--brand-light);
+}
+
+/* Typography styles optimization */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+@media print {
+  /* Establish clean, white background and default spacing */
+  html, body {
+    background: white !important;
+    background-color: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Define standard size A4 pages with elegant minimal padding margins */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 12mm 12mm;
+  }
+
+  /* Prevent awkward content breakdowns inside main parts of the layouts */
+  h1, h2, h3, h4, h5, h6, table, tr, img, blockquote, .no-break-inside {
+    page-break-inside: avoid !important;
+    break-inside: avoid-column !important;
+  }
+
+  /* Hide peripheral app components completely */
+  aside, 
+  nav, 
+  header, 
+  footer, 
+  button, 
+  .print-hide, 
+  .print\:hidden {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make main layout fluid and unpadded to hold only the modal */
+  main, #root, #root > div {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide app screen tables, dashboard controls and widgets behind the modal */
+  #os-module > :not(.print-modal-parent),
+  #orcamentos-module > :not(.print-modal-parent) {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Convert the fixed modal overlay into a static block, fitting print flow */
+  .print-modal-parent {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+  }
+
+  /* Make modal content container fit perfectly */
+  .print-modal-content {
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    border-radius: 0 !important;
+  }
+
+  /* Let scrollable container expand vertically to fit ALL multi-page content */
+  .print-scrollable-container {
+    border: none !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-h: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+    height: auto !important;
+  }
+
+  /* Beautifully centers paper sheets on printer page */
+  .printable-paper-a4 {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 5px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 210mm !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .print-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  .page-break-preview-divider {
+    display: none !important;
+  }
+}
+
+/* Page break divider for screen preview, hidden when printed */
+.page-break-preview-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px dashed #E2E8F0;
+  margin: 2.5rem 0;
+  position: relative;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.page-break-preview-divider::before {
+  content: "Corte da Página [PDF]";
+  position: absolute;
+  background-color: #ffffff;
+  padding: 0 0.75rem;
+  font-size: 10px;
+  font-weight: 800;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: inherit;
+}
+
